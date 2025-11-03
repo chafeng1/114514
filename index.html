@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>垄界电竞打手端</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .login-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 40px 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .login-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #6a11cb; /* 改为紫色字体 */
+            font-weight: 600;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        input:focus {
+            border-color: #6a11cb;
+            box-shadow: 0 0 0 2px rgba(106, 17, 203, 0.2);
+            outline: none;
+        }
+        
+        .error-message {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.4);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .success-content {
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .success-icon {
+            font-size: 60px;
+            color: #2ecc71;
+            margin-bottom: 20px;
+        }
+        
+        .success-title {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .success-subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .dashboard {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .user-name {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .user-status {
+            font-size: 12px;
+            color: #2ecc71;
+            background: #eafaf1;
+            padding: 3px 8px;
+            border-radius: 12px;
+        }
+        
+        .order-section {
+            margin-bottom: 25px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .order-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid #6a11cb;
+        }
+        
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .order-game {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .order-reward {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+        
+        .order-details {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .order-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-accept {
+            background: #2ecc71;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            flex: 1;
+        }
+        
+        .btn-reject {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            flex: 1;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .stat-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: 600;
+            color: #6a11cb;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px; /* 增加间距 */
+            color: #333; /* 改为深色但不是纯黑 */
+            font-size: 14px;
+            line-height: 1.5; /* 增加行高 */
+        }
+        
+        .footer p:first-child {
+            color: #222; /* 上方文字更深 */
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+        
+        .footer p:last-child {
+            color: #444; /* 下方文字稍浅 */
+            font-size: 13px; /* 下方文字稍小 */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="login-card">
+            <div id="login-form">
+                <h1>垄界电竞打手端登录</h1>
+                <div class="form-group">
+                    <label for="phone"></label>
+                    <input type="tel" id="phone" placeholder="手机号" maxlength="11">
+                    <div class="error-message" id="phone-error">手机号必须是11位且以1开头</div>
+                </div>
+                <div class="form-group">
+                    <label for="password"></label>
+                    <input type="password" id="password" placeholder="密码">
+                    <div class="error-message" id="password-error">密码错误，正确密码为a123456</div>
+                </div>
+                <button class="btn" id="login-btn">登录</button>
+            </div>
+            
+            <div class="dashboard" id="dashboard">
+                <div class="dashboard-header">
+                    <div class="user-info">
+                        <div class="user-avatar">传奇</div>
+                        <div>
+                            <div class="user-name">垄界电竞打手</div>
+                            <div class="user-status">在线接单中</div>
+                        </div>
+                    </div>
+                    <div class="user-balance">
+                        积分: <strong>328.50</strong>
+                    </div>
+                </div>
+                
+                <div class="order-section">
+                    <h2 class="section-title">待接订单</h2>
+                    <div class="order-card">
+                        <div class="order-header">
+                            <div class="order-game">绝密航天1288w爆仓单</div>
+                            <div class="order-reward">399.99r</div>
+                        </div>
+                        <div class="order-details">
+                            要求: 打手穿戴6套炸单一把扣10积分<br>
+                           
+                        </div>
+                        <div class="order-actions">
+                            <button class="btn-accept">接单</button>
+                            <button class="btn-reject">拒绝</button>
+                        </div>
+                    </div>
+                    
+                    <div class="order-card">
+                        <div class="order-header">
+                            <div class="order-game">机密288w体验单</div>
+                            <div class="order-reward">29.99r</div>
+                        </div>
+                        <div class="order-details">
+                            要求: 打手穿戴5套炸单一把扣1积分<br>
+                            
+                        </div>
+                        <div class="order-actions">
+                            <button class="btn-accept">接单</button>
+                            <button class="btn-reject">拒绝</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">28</div>
+                        <div class="stat-label">本月接单</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">96%</div>
+                        <div class="stat-label">完成率</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">4.8</div>
+                        <div class="stat-label">平均评分</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">¥1,280</div>
+                        <div class="stat-label">本月收入</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>请联系管理员创建打手账号</p>
+            <p>只有管理员添加的用户才能登录</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const phoneInput = document.getElementById('phone');
+            const passwordInput = document.getElementById('password');
+            const phoneError = document.getElementById('phone-error');
+            const passwordError = document.getElementById('password-error');
+            const loginBtn = document.getElementById('login-btn');
+            const loginForm = document.getElementById('login-form');
+            const dashboard = document.getElementById('dashboard');
+            
+            // 手机号验证
+            phoneInput.addEventListener('input', function() {
+                const phone = phoneInput.value;
+                if (phone.length > 0 && (phone.length !== 11 || phone.charAt(0) !== '1')) {
+                    phoneError.style.display = 'block';
+                } else {
+                    phoneError.style.display = 'none';
+                }
+            });
+            
+            // 密码验证
+            passwordInput.addEventListener('input', function() {
+                const password = passwordInput.value;
+                if (password.length > 0 && password !== 'a123456') {
+                    passwordError.style.display = 'block';
+                } else {
+                    passwordError.style.display = 'none';
+                }
+            });
+            
+            // 登录按钮点击事件
+            loginBtn.addEventListener('click', function() {
+                const phone = phoneInput.value;
+                const password = passwordInput.value;
+                
+                // 验证手机号
+                if (phone.length !== 11 || phone.charAt(0) !== '1') {
+                    phoneError.style.display = 'block';
+                    phoneInput.focus();
+                    return;
+                }
+                
+                // 验证密码
+                if (password !== 'a123456') {
+                    passwordError.style.display = 'block';
+                    passwordInput.focus();
+                    return;
+                }
+                
+                // 登录成功
+                loginForm.style.display = 'none';
+                dashboard.style.display = 'block';
+            });
+        });
+    </script>
+</body>
+</html>
